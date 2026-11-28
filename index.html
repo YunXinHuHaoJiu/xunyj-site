@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寻艺集 — 非遗手作数字化平台</title>
+<meta name="description" content="寻艺集：AI 四阶动作跟练 + 非遗课程包授权 + 非遗文创电商，非遗手作数字化商业服务与文创出海平台。">
+<style>
+:root{
+  --ink:#2A2622;--ink-2:#6B6259;--ink-3:#9A9188;
+  --rice:#F7F4EE;--paper:#FFFDF9;--line:#E8E0D6;
+  --red:#C8443A;--red-d:#A8322A;--red-l:#E8B4AD;--gold:#C8A063;--jade:#3E6B5E;
+  --shadow:0 12px 36px rgba(64,46,38,.10);
+  --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{scroll-behavior:smooth;}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--rice);line-height:1.8;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+.serif{font-family:"Songti SC","STSong","SimSun",serif;}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px;}
+.hidden{display:none !important;}
+
+/* ===== 顶栏 ===== */
+.topbar{background:var(--red-d);color:#FBEDEA;font-size:13px;text-align:center;padding:6px 14px;}
+.topbar b{color:#FFE9C7;}
+.nav{position:sticky;top:0;z-index:80;background:rgba(247,244,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(64,46,38,.06);}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:24px;height:64px;}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Songti SC",serif;font-size:21px;font-weight:700;color:var(--red);letter-spacing:2px;cursor:pointer;flex:0 0 auto;}
+.logo .seal{width:36px;height:36px;flex:0 0 36px;}
+.nav-links{display:flex;gap:2px;align-items:center;flex:1;}
+.nav-links a{font-size:15px;color:var(--ink-2);padding:8px 14px;border-radius:8px;transition:.2s;white-space:nowrap;cursor:pointer;}
+.nav-links a:hover{color:var(--red);background:#F3E9E6;}
+.nav-links a.active{color:var(--red);background:#FBE9E7;font-weight:600;}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:7px 16px;flex:0 0 240px;transition:.2s;}
+.search:focus-within{border-color:var(--red);box-shadow:0 0 0 3px rgba(200,68,58,.08);}
+.search input{border:none;outline:none;background:none;font-size:13.5px;flex:1;font-family:inherit;color:var(--ink);}
+.search svg{color:var(--ink-3);flex:0 0 16px;}
+.nav-right{display:flex;align-items:center;gap:10px;flex:0 0 auto;}
+.cart-btn{position:relative;cursor:pointer;font-size:14px;color:var(--ink-2);display:flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid var(--line);border-radius:24px;background:#fff;transition:.2s;}
+.cart-btn:hover{color:var(--red);border-color:var(--red-l);}
+.cart-badge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;display:grid;place-items:center;font-weight:700;}
+.user-chip{cursor:pointer;font-size:13.5px;color:var(--ink);display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border:1px solid var(--line);border-radius:24px;background:#fff;}
+.user-chip .av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--gold));color:#fff;display:grid;place-items:center;font-size:13px;}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;}
+.burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:.3s;}
+
+/* ===== 首页 Hero 轮播 ===== */
+.hero{position:relative;height:440px;overflow:hidden;background:#2A2320;}
+.slides{position:relative;width:100%;height:100%;}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;display:flex;align-items:center;}
+.slide.on{opacity:1;}
+.slide .sbg{position:absolute;inset:0;}
+.slide .sdeco{position:absolute;inset:0;opacity:.35;}
+.slide-content{position:relative;max-width:1200px;margin:0 auto;padding:0 22px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:50px;color:#fff;}
+.slide-text{max-width:560px;}
+.slide-text .sl-tag{display:inline-block;font-size:13px;padding:5px 16px;border-radius:20px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);margin-bottom:18px;letter-spacing:1px;}
+.slide-text h2{font-size:42px;line-height:1.35;font-weight:800;margin-bottom:16px;letter-spacing:1px;}
+.slide-text h2 .accent{color:#FFD9A0;}
+.slide-text p{font-size:15.5px;opacity:.92;margin-bottom:26px;}
+.slide-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.slide-art{flex:0 0 320px;height:300px;border-radius:20px;display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);}
+.slide-art .glyph{font-family:"Songti SC",serif;font-size:120px;font-weight:700;opacity:.9;letter-spacing:10px;}
+.slide-dots{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3;}
+.slide-dots i{width:26px;height:3px;border-radius:2px;background:rgba(255,255,255,.4);cursor:pointer;transition:.3s;}
+.slide-dots i.on{background:#fff;width:36px;}
+
+/* 分类导航条 */
+.catbar{background:#fff;border-bottom:1px solid var(--line);}
+.catbar-in{max-width:1200px;margin:0 auto;padding:0 22px;display:flex;gap:6px;overflow-x:auto;height:54px;align-items:center;}
+.catbar-in a{font-size:14px;color:var(--ink-2);padding:7px 16px;border-radius:20px;white-space:nowrap;cursor:pointer;transition:.2s;}
+.catbar-in a:hover{color:var(--red);background:#F3E9E6;}
+.catbar-in a.active{color:#fff;background:var(--red);font-weight:600;}
+
+/* ===== 通用 ===== */
+.section{padding:52px 0;}
+.section-title{font-size:24px;font-weight:800;margin-bottom:26px;display:flex;align-items:center;gap:12px;}
+.section-title::before{content:"";width:5px;height:22px;background:var(--red);border-radius:3px;flex:0 0 5px;}
+.section-title .more{margin-left:auto;font-size:13.5px;font-weight:400;color:var(--red);cursor:pointer;}
+.section-title .more:hover{text-decoration:underline;}
+
+/* ===== 商品卡 ===== */
+.goods-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+.good{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.25s;cursor:pointer;display:flex;flex-direction:column;position:relative;}
+.good:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--red-l);}
+.good-img{height:150px;display:grid;place-items:center;color:#fff;position:relative;overflow:hidden;}
+.good-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.18));}
+.good-img .glyph{font-family:"Songti SC",serif;font-size:52px;font-weight:700;letter-spacing:4px;z-index:1;}
+.good-img .tag{position:absolute;top:10px;left:10px;font-size:11px;background:rgba(255,255,255,.92);color:var(--ink);padding:3px 10px;border-radius:14px;z-index:2;}
+.good-img .hot{position:absolute;top:10px;right:10px;font-size:11px;background:var(--red);color:#fff;padding:3px 8px;border-radius:14px;z-index:2;}
+.good-body{padding:14px;display:flex;flex-direction:column;flex:1;}
+.good-body h4{font-size:14.5px;margin-bottom:4px;line-height:1.5;}
+.good-body .desc{font-size:12px;color:var(--ink-3);margin-bottom:10px;line-height:1.6;}
+.good-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;}
+.price{color:var(--red);font-weight:700;font-size:17px;font-family:"Songti SC",serif;}
+.price small{font-size:12px;font-weight:400;}
+.price .old{color:var(--ink-3);text-decoration:line-through;font-size:12px;margin-left:5px;font-weight:400;}
+.add-btn{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;border:none;cursor:pointer;display:grid;place-items:center;transition:.2s;flex:0 0 30px;}
+.add-btn:hover{background:var(--red-d);transform:scale(1.1);}
+
+/* ===== 传承人 ===== */
+.master-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+.master{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:center;transition:.25s;cursor:pointer;}
+.master:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.master-ava{height:150px;display:grid;place-items:center;color:#fff;position:relative;}
+.master-ava .ch{font-family:"Songti SC",serif;font-size:54px;font-weight:700;}
+.master-info{padding:16px 12px;}
+.master-info h4{font-size:15.5px;margin-bottom:3px;}
+.master-info .title{font-size:12.5px;color:var(--red);margin-bottom:6px;}
+.master-info p{font-size:12px;color:var(--ink-3);line-height:1.6;}
+
+/* ===== 平台能力 ===== */
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.feat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;transition:.25s;}
+.feat:hover{box-shadow:var(--shadow);transform:translateY(-3px);}
+.feat .ico{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#FBE9E7,#F3DCC6);display:grid;place-items:center;color:var(--red);margin-bottom:14px;}
+.feat h4{font-size:16px;margin-bottom:8px;}
+.feat p{font-size:13px;color:var(--ink-2);line-height:1.75;}
+
+/* 数据条 */
+.data-bar{background:linear-gradient(135deg,var(--red-d),var(--red));border-radius:20px;padding:32px;color:#fff;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;}
+.data-bar b{display:block;font-family:"Songti SC",serif;font-size:34px;line-height:1.1;}
+.data-bar span{font-size:13px;opacity:.92;}
+
+/* 服务支持（参考小鹅通） */
+.support-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.support{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;text-align:center;transition:.25s;}
+.support:hover{box-shadow:var(--shadow);}
+.support .ico{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,#FBE9E7,#F3DCC6);display:grid;place-items:center;color:var(--red);margin:0 auto 14px;}
+.support h4{font-size:15.5px;margin-bottom:6px;}
+.support p{font-size:13px;color:var(--ink-2);line-height:1.7;}
+
+/* 下载区 */
+.download-band{background:linear-gradient(135deg,#3A2E2A,#5A4239);border-radius:22px;padding:44px;display:flex;align-items:center;justify-content:space-between;gap:30px;color:#EDE2D6;flex-wrap:wrap;}
+.download-band h3{font-size:24px;color:#F2DCC0;margin-bottom:8px;}
+.download-band p{font-size:14.5px;color:#CFC3B4;max-width:520px;}
+.dl-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.dl-btn{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:11px 22px;border-radius:30px;color:#fff;cursor:pointer;font-size:14px;transition:.2s;}
+.dl-btn:hover{background:rgba(255,255,255,.18);}
+.dl-btn b{font-family:"Songti SC",serif;font-size:16px;}
+
+/* ===== 页面通用 ===== */
+.page{padding:34px 0 80px;min-height:60vh;}
+.crumb{font-size:13px;color:var(--ink-3);margin-bottom:16px;}
+.crumb a{color:var(--red);}
+.page-title{font-size:28px;font-weight:800;margin-bottom:6px;}
+.page-sub{color:var(--ink-2);font-size:15px;margin-bottom:28px;}
+
+/* ===== 跟练学院 ===== */
+.train-layout{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:flex-start;}
+.train-side{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;position:sticky;top:84px;}
+.train-side h4{font-size:14px;margin-bottom:12px;}
+.train-side .grp{font-size:12.5px;color:var(--ink-3);margin:14px 0 8px;}
+.train-item{display:flex;gap:11px;align-items:center;padding:10px;border-radius:10px;cursor:pointer;transition:.2s;border:1px solid transparent;}
+.train-item:hover{background:#F6F0EA;}
+.train-item.active{background:#FBE9E7;border-color:var(--red-l);}
+.train-item .ti-ico{width:40px;height:40px;flex:0 0 40px;border-radius:10px;display:grid;place-items:center;color:#fff;font-family:"Songti SC",serif;font-size:17px;}
+.train-item .ti-name{font-size:13.5px;font-weight:600;line-height:1.4;}
+.train-item .ti-meta{font-size:11.5px;color:var(--ink-3);}
+.train-item .score{margin-left:auto;font-size:12.5px;color:var(--red);font-weight:700;flex:0 0 auto;}
+.train-main{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;min-height:600px;}
+.train-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
+.train-top h3{font-size:20px;}
+.train-top .sub{font-size:13px;color:var(--ink-3);}
+.train-stage{display:flex;justify-content:space-between;margin:30px 0;position:relative;}
+.train-stage::before{content:"";position:absolute;top:24px;left:12%;right:12%;height:2px;background:var(--line);z-index:0;}
+.stage-node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;}
+.stage-circle{width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-family:"Songti SC",serif;font-size:18px;color:var(--ink-3);transition:.3s;}
+.stage-node.done .stage-circle{background:var(--jade);border-color:var(--jade);color:#fff;}
+.stage-node.now .stage-circle{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 0 6px rgba(200,68,58,.12);}
+.stage-node .label{font-size:13px;color:var(--ink-2);}
+.stage-node.now .label{color:var(--red);font-weight:600;}
+.train-stage-bar{background:#F7F4EE;border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:24px;text-align:center;}
+.train-stage-bar .stage-title{font-size:15px;color:var(--ink-2);margin-bottom:8px;}
+.train-stage-bar .hint{font-size:13px;color:var(--ink-3);}
+.train-action{display:flex;gap:12px;justify-content:center;margin-top:26px;}
+.result-box{background:linear-gradient(135deg,#FBE9E7,#F3DCC6);border:1px solid var(--red-l);border-radius:var(--r);padding:32px;text-align:center;}
+.result-box .score-big{font-family:"Songti SC",serif;font-size:64px;font-weight:800;color:var(--red);line-height:1;}
+.result-box .score-big small{font-size:20px;}
+.result-box .r-label{color:var(--ink-2);margin:10px 0 20px;}
+.result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0;}
+.result-grid .rcell{background:#fff;border-radius:12px;padding:14px;text-align:center;}
+.result-grid .rcell b{display:block;font-size:18px;color:var(--red);}
+.result-grid .rcell span{font-size:12px;color:var(--ink-3);}
+.result-buy{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px;}
+.result-buy h5{font-size:14px;margin-bottom:10px;}
+.result-buy .rbuy-item{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px dashed var(--line);font-size:14px;}
+.result-buy .rbuy-item:first-of-type{border-top:none;}
+
+/* ===== 非遗市集 ===== */
+.shop-layout{display:grid;grid-template-columns:220px 1fr;gap:26px;align-items:flex-start;}
+.shop-side{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;position:sticky;top:84px;}
+.shop-side h4{font-size:14px;margin-bottom:12px;}
+.shop-cat{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:14px;color:var(--ink-2);transition:.2s;}
+.shop-cat:hover{background:#F6F0EA;}
+.shop-cat.active{background:#FBE9E7;color:var(--red);font-weight:600;}
+.shop-cat .cnt{font-size:12px;color:var(--ink-3);}
+.shop-cat.active .cnt{color:var(--red-l);}
+.shop-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.shop-toolbar .count{font-size:13.5px;color:var(--ink-3);}
+.sort{display:flex;gap:6px;}
+.sort span{font-size:13px;color:var(--ink-2);padding:5px 14px;border-radius:20px;border:1px solid var(--line);cursor:pointer;background:#fff;}
+.sort span.on{color:var(--red);border-color:var(--red-l);background:#FBE9E7;}
+
+/* ===== 购物车 ===== */
+.cart-layout{display:grid;grid-template-columns:1fr 340px;gap:26px;align-items:flex-start;}
+.cart-list{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;}
+.cart-head,.cart-item{display:grid;grid-template-columns:1fr 2fr 120px 130px 90px;gap:14px;align-items:center;padding:14px 18px;}
+.cart-head{background:#F6F0EA;font-size:13px;color:var(--ink-2);font-weight:600;}
+.cart-item{border-top:1px solid var(--line);}
+.cart-item .ci-name{font-size:14.5px;}
+.cart-item .ci-name small{display:block;color:var(--ink-3);font-size:12px;}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;width:fit-content;}
+.qty button{width:28px;height:28px;border:none;background:#fff;cursor:pointer;font-size:15px;color:var(--ink);}
+.qty button:hover{background:#FBE9E7;color:var(--red);}
+.qty span{width:36px;text-align:center;font-size:14px;}
+.cart-item .del{color:var(--ink-3);cursor:pointer;font-size:13px;}
+.cart-item .del:hover{color:var(--red);}
+.cart-sum{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;position:sticky;top:84px;}
+.cart-sum h4{font-size:16px;margin-bottom:16px;}
+.sum-row{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-2);margin-bottom:10px;}
+.sum-row.total{padding-top:14px;border-top:1px dashed var(--line);font-size:16px;color:var(--ink);font-weight:600;margin-top:14px;}
+.sum-row.total b{color:var(--red);font-size:22px;font-family:"Songti SC",serif;}
+.empty{padding:70px 20px;text-align:center;color:var(--ink-3);}
+.empty .ico{font-size:44px;margin-bottom:14px;opacity:.5;}
+
+/* ===== 技艺库 ===== */
+.craft-tabs{display:flex;gap:10px;margin-bottom:26px;flex-wrap:wrap;}
+.craft-tab{padding:9px 24px;border-radius:30px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14.5px;color:var(--ink-2);transition:.2s;}
+.craft-tab:hover{border-color:var(--red-l);}
+.craft-tab.active{background:var(--red);border-color:var(--red);color:#fff;font-weight:600;}
+.craft-detail{display:grid;grid-template-columns:1fr 1fr;gap:30px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px;}
+.craft-hero{height:260px;border-radius:var(--r);display:grid;place-items:center;color:#fff;position:relative;overflow:hidden;}
+.craft-hero .big{font-family:"Songti SC",serif;font-size:78px;font-weight:700;letter-spacing:10px;}
+.craft-hero .sub{position:absolute;bottom:20px;left:24px;font-size:14px;opacity:.9;}
+.craft-info h3{font-size:24px;margin-bottom:8px;}
+.craft-info .en{font-size:13px;color:var(--ink-3);margin-bottom:16px;letter-spacing:1px;}
+.craft-info p{color:var(--ink-2);font-size:14.5px;margin-bottom:18px;}
+.craft-info .facts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:22px;}
+.craft-info .fact{background:var(--rice);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;}
+.craft-info .fact b{display:block;font-size:18px;color:var(--red);font-family:"Songti SC",serif;}
+.craft-info .fact span{font-size:12px;color:var(--ink-3);}
+.craft-actions{display:flex;gap:12px;flex-wrap:wrap;}
+
+/* ===== 教师工作台（SaaS） ===== */
+.teacher-layout{display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:flex-start;}
+.teacher-side{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;position:sticky;top:84px;}
+.teacher-side .tlogo{font-family:"Songti SC",serif;font-size:17px;font-weight:700;color:var(--red);padding:6px 0 16px;border-bottom:1px solid var(--line);margin-bottom:14px;}
+.tmenu{display:flex;flex-direction:column;gap:4px;}
+.tmenu-item{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:10px;cursor:pointer;font-size:14px;color:var(--ink-2);transition:.2s;}
+.tmenu-item:hover{background:#F6F0EA;}
+.tmenu-item.active{background:#FBE9E7;color:var(--red);font-weight:600;}
+.tpanel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;min-height:560px;}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
+.panel-head h3{font-size:19px;}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px;}
+.kpi{background:var(--rice);border:1px solid var(--line);border-radius:14px;padding:18px;}
+.kpi b{display:block;font-family:"Songti SC",serif;font-size:26px;color:var(--red);}
+.kpi span{font-size:13px;color:var(--ink-2);}
+.kpi .delta{font-size:12px;color:var(--jade);margin-top:4px;}
+.table{border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.trow{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 110px;gap:10px;padding:14px 18px;align-items:center;font-size:14px;border-bottom:1px solid var(--line);}
+.trow.head{background:#F6F0EA;font-size:13px;color:var(--ink-2);font-weight:600;}
+.trow:last-child{border-bottom:none;}
+.badge{display:inline-block;font-size:12px;padding:3px 11px;border-radius:16px;}
+.badge.ok{background:#E6F0EC;color:var(--jade);}
+.badge.wait{background:#FBF0DA;color:#A9791F;}
+.badge.run{background:#FBE9E7;color:var(--red);}
+.chart-box{background:var(--rice);border:1px solid var(--line);border-radius:14px;padding:22px;}
+.chart-box h4{font-size:15px;margin-bottom:16px;}
+
+/* ===== 我的 ===== */
+.me-layout{display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:flex-start;}
+.me-side{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;position:sticky;top:84px;text-align:center;}
+.me-avatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--gold));color:#fff;display:grid;place-items:center;font-family:"Songti SC",serif;font-size:30px;margin:0 auto 14px;}
+.me-side .name{font-size:17px;font-weight:600;}
+.me-side .lv{font-size:12.5px;color:var(--ink-3);margin-bottom:18px;}
+.me-side .stat-mini{display:flex;justify-content:space-around;padding-top:16px;border-top:1px dashed var(--line);}
+.me-side .stat-mini b{display:block;font-size:20px;color:var(--red);font-family:"Songti SC",serif;}
+.me-side .stat-mini span{font-size:12px;color:var(--ink-3);}
+.me-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.me-tab{padding:8px 18px;border-radius:26px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px;color:var(--ink-2);}
+.me-tab.active{background:var(--red);border-color:var(--red);color:#fff;}
+
+/* ===== toast ===== */
+.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:12px 24px;border-radius:30px;font-size:14px;z-index:200;box-shadow:var(--shadow);opacity:0;transition:.3s;pointer-events:none;}
+.toast.show{transform:translateX(-50%);opacity:1;}
+
+/* ===== 页脚 ===== */
+.footer{background:#2A2320;color:#B8AC9E;padding:54px 0 28px;margin-top:20px;}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;}
+.footer .brand{font-family:"Songti SC",serif;font-size:21px;color:#F2DCC0;margin-bottom:12px;}
+.footer p{font-size:13.5px;line-height:1.85;}
+.footer .col h5{color:#F2DCC0;font-size:14.5px;margin-bottom:14px;}
+.footer .col a{display:block;font-size:13.5px;color:#B8AC9E;padding:5px 0;cursor:pointer;}
+.footer .col a:hover{color:#F2DCC0;}
+.footer-bottom{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:#8C8274;text-align:center;line-height:1.9;}
+
+/* ===== 响应式 ===== */
+@media(max-width:1100px){
+  .goods-grid,.master-grid{grid-template-columns:repeat(4,1fr);}
+}
+@media(max-width:980px){
+  .slide-art{display:none;}
+  .slide-text h2{font-size:32px;}
+  .goods-grid,.master-grid,.feat-grid,.support-grid{grid-template-columns:repeat(2,1fr);}
+  .hero{height:380px;}
+  .hero-in,.quick-grid,.train-layout,.shop-layout,.cart-layout,.craft-detail,.teacher-layout,.me-layout,.footer-top{grid-template-columns:1fr;}
+  .shop-side,.train-side,.teacher-side,.me-side,.cart-sum{position:static;}
+  .kpi-grid{grid-template-columns:repeat(2,1fr);}
+  .data-bar{grid-template-columns:repeat(2,1fr);}
+  .search{display:none;}
+  .nav-links{position:fixed;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:12px;gap:2px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);transform:translateY(-150%);transition:.35s;z-index:70;}
+  .nav-links.open{transform:none;}
+  .burger{display:flex;}
+  .result-grid{grid-template-columns:repeat(2,1fr);}
+  .cart-head{display:none;}
+  .cart-item{grid-template-columns:1fr auto;row-gap:8px;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">寻艺集 · 非遗手作数字化平台　|　<b>AI 四阶跟练 · 非遗课程授权 · 文创电商</b>　|　首年启动成本不足万元</div>
+
+<header class="nav">
+  <div class="nav-in">
+    <div class="logo" onclick="go('home')">
+      <svg class="seal" viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="8" fill="#C8443A"/><text x="24" y="31" font-size="22" fill="#fff" text-anchor="middle" font-family="Songti SC,serif" font-weight="700">艺</text></svg>
+      寻艺集
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <a onclick="go('home')">首页</a>
+      <a onclick="go('train')">跟练学院</a>
+      <a onclick="go('market')">非遗市集</a>
+      <a onclick="go('crafts')">技艺库</a>
+      <a onclick="go('teacher')">教师工作台</a>
+      <a onclick="go('me')">我的</a>
+    </nav>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+      <input id="searchInput" placeholder="搜索课程 / 材料包 / 成品">
+    </div>
+    <div class="nav-right">
+      <div class="cart-btn" onclick="go('cart')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.5 12.5a1.5 1.5 0 001.5 1.2h8.6a1.5 1.5 0 001.5-1.2L22 7H6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        购物车
+        <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+      </div>
+      <div class="user-chip" onclick="go('me')"><span class="av">学</span>学员</div>
+      <div class="burger" id="burger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="brand">寻艺集</div>
+        <p>非遗手作数字化商业服务与文创出海平台。寻非遗好艺，逛手作集市——以 AI 四阶动作纠偏工具引流，B 端课程包授权与 C 端非遗电商双轮变现，并可向文化馆输出非遗动作数字化建档方案。</p>
+      </div>
+      <div class="col">
+        <h5>学习</h5>
+        <a onclick="go('train')">跟练学院</a>
+        <a onclick="go('crafts')">技艺库</a>
+        <a onclick="go('me')">我的学习</a>
+      </div>
+      <div class="col">
+        <h5>购物</h5>
+        <a onclick="go('market')">非遗市集</a>
+        <a onclick="go('cart')">购物车</a>
+        <a onclick="go('crafts')">材料包</a>
+        <a onclick="go('crafts')">大师成品</a>
+      </div>
+      <div class="col">
+        <h5>合作</h5>
+        <a onclick="go('teacher')">教师工作台</a>
+        <a onclick="toast('课程包授权合作，请联系项目方')">机构授权</a>
+        <a onclick="toast('非遗数字化建档服务，请联系项目方')">非遗建档</a>
+        <a onclick="toast('文创出海合作，请联系项目方')">文创出海</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 寻艺集项目组　|　本页面为平台成品演示，课程、商品、数据均为项目假设性演示内容，实际以正式运营为准。<br>
+      技术说明：AI 动作识别基于开源 MediaPipe 与 DTW 动态时间规整算法，四阶拆解为「起势 · 发力 · 收束 · 校验」。
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ 数据 ============ */
+const CRAFTS={
+  yi:{name:"彝绣",en:"YI XIU EMBROIDERY",desc:"以平针绣为核心，色彩浓烈、纹样古朴，是彝族服饰与文创礼赠的代表技艺。",facts:[["1200+","年传承"],["平针绣","核心针法"],["高定","文创定位"]],bg:"linear-gradient(135deg,#8E2A20,#C8443A)"},
+  jian:{name:"剪纸",en:"PAPER CUTTING",desc:"以刻刀法见长，折剪结合，纹样千变万化，是校园劳技研学与节庆文创的主力品类。",facts:[["2000+","年传承"],["刻刀法","核心技法"],["走量","研学定位"]],bg:"linear-gradient(135deg,#A8322A,#E07A5F)"},
+  pi:{name:"皮影",en:"SHADOW PUPPET",desc:"以签子操控为核心，光影成戏，是亲子互动体验与文旅演艺道具的特色品类。",facts:[["2000+","年传承"],["签子操控","核心技法"],["互动","文旅定位"]],bg:"linear-gradient(135deg,#7B3F00,#C8A063)"}
+};
+const CRAFTS_ORDER=["yi","jian","pi"];
+
+const COURSES=[
+  {id:"c1",craft:"yi",name:"彝绣平针绣 · 基础针法",diff:"入门",mins:"18 分钟",score:null},
+  {id:"c2",craft:"yi",name:"彝绣平针绣 · 纹样进阶",diff:"进阶",mins:"24 分钟",score:null},
+  {id:"c3",craft:"jian",name:"剪纸刻刀法 · 折剪入门",diff:"入门",mins:"16 分钟",score:null},
+  {id:"c4",craft:"jian",name:"剪纸刻刀法 · 连续纹样",diff:"进阶",mins:"22 分钟",score:null},
+  {id:"c5",craft:"pi",name:"皮影签子操控 · 基本动作",diff:"入门",mins:"20 分钟",score:null},
+  {id:"c6",craft:"pi",name:"皮影签子操控 · 登台表演",diff:"进阶",mins:"28 分钟",score:null}
+];
+
+const GOODS=[
+  {id:"g1",name:"彝绣平针材料包",desc:"绣布、绣线、针具、纹样图样",price:88,old:108,cat:"material",craft:"yi",glyph:"彝",hot:true},
+  {id:"g2",name:"彝绣高定团扇",desc:"传承人手工成品，附鉴定说明",price:398,old:498,cat:"art",craft:"yi",glyph:"绣"},
+  {id:"g3",name:"剪纸刻刀材料包",desc:"刻刀、彩纸、垫板、模板",price:78,old:98,cat:"material",craft:"jian",glyph:"剪",hot:true},
+  {id:"g4",name:"剪纸大师作品（装裱）",desc:"传承人手工刻制，可装裱",price:268,old:328,cat:"art",craft:"jian",glyph:"纸"},
+  {id:"g5",name:"皮影制作材料包",desc:"皮料、刻刀、签子、颜料",price:118,old:148,cat:"material",craft:"pi",glyph:"影"},
+  {id:"g6",name:"皮影戏道具套装",desc:"可登台表演的皮影角色套装",price:488,old:598,cat:"art",craft:"pi",glyph:"戏"},
+  {id:"g7",name:"非遗综合体验包",desc:"三艺材料一包打尽",price:198,old:258,cat:"material",craft:"all",glyph:"集",hot:true},
+  {id:"g8",name:"非遗研学课程包（校园版）",desc:"课程教案 + 教师端系统授权",price:32000,old:38000,cat:"course",craft:"all",glyph:"课"},
+  {id:"g9",name:"非遗研学课程包（旗舰版）",desc:"AI 系统、教案、考核、定制内容",price:48000,old:56000,cat:"course",craft:"all",glyph:"尊"}
+];
+const CATS=[{key:"all",name:"全部"},{key:"material",name:"材料包"},{key:"art",name:"大师成品"},{key:"course",name:"课程包"}];
+
+const MASTERS=[
+  {craft:"yi",ch:"阿",name:"阿依古玛",title:"彝绣代表性传承人",desc:"从事彝绣 40 年，擅长平针绣纹样设计"},
+  {craft:"yi",ch:"吉",name:"吉克阿依",title:"彝绣青年传承人",desc:"致力于彝绣文创开发与年轻化表达"},
+  {craft:"jian",ch:"袁",name:"袁秀莹",title:"剪纸艺术大家",desc:"91 岁剪纸宗师，折剪技艺出神入化"},
+  {craft:"jian",ch:"高",name:"高少萍",title:"剪纸传承人",desc:"擅长连续纹样与刻刀法教学"},
+  {craft:"pi",ch:"魏",name:"魏宝山",title:"皮影戏传承人",desc:"皮影签子操控与登台表演教学"}
+];
+
+/* ============ 状态 ============ */
+let state={
+  route:"home",
+  cart:[],
+  activeCourse:null,
+  trainStage:0,
+  trainResult:null,
+  shopCat:"all",
+  shopSort:"default",
+  craftsTab:"yi",
+  teacherTab:"class",
+  meTab:"learn",
+  learnRecords:[],
+  slideIdx:0
+};
+
+/* ============ 路由 ============ */
+function go(route,param){
+  if(param!==undefined) state.param=param;
+  state.route=route;
+  window.location.hash=route;
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+  closeMenu();
+  stopSlide();
+}
+window.addEventListener("hashchange",()=>{ state.route=location.hash.replace("#","")||"home"; render(); stopSlide(); });
+
+function render(){
+  const app=document.getElementById("app");
+  const route=state.route;
+  document.querySelectorAll(".nav-links a").forEach(a=>{
+    a.classList.toggle("active",a.textContent.trim()===routeName(route));
+  });
+  let html="";
+  if(route==="home") html=pageHome();
+  else if(route==="train") html=pageTrain();
+  else if(route==="market") html=pageMarket();
+  else if(route==="cart") html=pageCart();
+  else if(route==="crafts") html=pageCrafts();
+  else if(route==="teacher") html=pageTeacher();
+  else if(route==="me") html=pageMe();
+  else html=pageHome();
+  app.innerHTML=html;
+  afterRender(route);
+  if(route==="home") startSlide();
+}
+function routeName(r){return {home:"首页",train:"跟练学院",market:"非遗市集",crafts:"技艺库",teacher:"教师工作台",me:"我的",cart:"购物车"}[r]||"";}
+
+function afterRender(route){
+  if(route==="market") bindShop();
+  if(route==="cart") bindCart();
+  if(route==="train") bindTrain();
+  if(route==="crafts") bindCrafts();
+  if(route==="teacher") bindTeacher();
+  if(route==="me") bindMe();
+}
+
+/* ============ 工具 ============ */
+function toast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(t._t);
+  t._t=setTimeout(()=>t.classList.remove("show"),1800);
+}
+function fmtPrice(n){return n>=10000?(n/10000).toFixed(n%10000===0?0:1)+" 万":"¥"+n;}
+function cartCount(){return state.cart.reduce((s,i)=>s+i.qty,0);}
+function cartTotal(){return state.cart.reduce((s,i)=>{const g=GOODS.find(x=>x.id===i.id);return g?s+g.price*i.qty:s;},0);}
+function updateBadge(){
+  const b=document.getElementById("cartBadge");
+  const n=cartCount();
+  if(n>0){b.textContent=n;b.style.display="grid";}else{b.style.display="none";}
+}
+function addCart(id,qty=1){
+  const it=state.cart.find(i=>i.id===id);
+  if(it) it.qty+=qty; else state.cart.push({id,qty});
+  updateBadge();
+  const g=GOODS.find(x=>x.id===id);
+  toast("已加入购物车："+g.name);
+}
+function closeMenu(){document.getElementById("navLinks").classList.remove("open");document.getElementById("burger").classList.remove("open");}
+
+/* ============ 首页 ============ */
+function pageHome(){
+  return `
+  <section class="hero">
+    <div class="slides" id="slides">
+      <div class="slide on">
+        <div class="sbg" style="background:linear-gradient(120deg,#7A1F18,#C8443A 60%,#E07A5F)"></div>
+        <svg class="sdeco" viewBox="0 0 1440 440" preserveAspectRatio="xMidYMid slice"><circle cx="1200" cy="120" r="180" fill="#fff" opacity=".08"/><path d="M-60 360 q 300 -140 620 -60 t 620 -80" fill="none" stroke="#fff" stroke-width="2" opacity=".25"/></svg>
+        <div class="slide-content">
+          <div class="slide-text">
+            <span class="sl-tag">非遗手作数字化 · 可学可买</span>
+            <h2>把非遗手艺<br><span class="accent">教会你，送到家</span></h2>
+            <p>AI 四阶动作纠偏实时陪练，让「看视频学不会」变成「上手就能练」。练完即可购买同款材料包与大师真品。</p>
+            <div class="slide-btns">
+              <button class="btn btn-primary" onclick="go('train')">开始跟练 →</button>
+              <button class="btn btn-ghost" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4);" onclick="go('market')">逛非遗市集</button>
+            </div>
+          </div>
+          <div class="slide-art" style="background:rgba(255,255,255,.12)"><span class="glyph">彝</span></div>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="sbg" style="background:linear-gradient(120deg,#3A2E2A,#5A4239 55%,#C8A063)"></div>
+        <svg class="sdeco" viewBox="0 0 1440 440" preserveAspectRatio="xMidYMid slice"><circle cx="300" cy="300" r="160" fill="#fff" opacity=".07"/><path d="M0 380 q 400 -120 800 -40 t 640 0" fill="none" stroke="#fff" stroke-width="2" opacity=".2"/></svg>
+        <div class="slide-content">
+          <div class="slide-text">
+            <span class="sl-tag">B 端课程包授权 · 3–5 万 / 年</span>
+            <h2>给学校与机构<br><span class="accent">一套能落地的非遗课</span></h2>
+            <p>标准化课程包 + 教师端系统 + AI 辅助大班教学与考核，直击「有政策指标、缺师资教案」的痛点。</p>
+            <div class="slide-btns">
+              <button class="btn btn-primary" onclick="go('teacher')">进入教师工作台 →</button>
+              <button class="btn btn-ghost" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4);" onclick="toast('机构授权合作，请联系项目方')">了解机构授权</button>
+            </div>
+          </div>
+          <div class="slide-art" style="background:rgba(255,255,255,.12)"><span class="glyph">课</span></div>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="sbg" style="background:linear-gradient(120deg,#2E4A3F,#3E6B5E 55%,#7BA88F)"></div>
+        <svg class="sdeco" viewBox="0 0 1440 440" preserveAspectRatio="xMidYMid slice"><circle cx="1150" cy="320" r="170" fill="#fff" opacity=".08"/><path d="M0 300 q 500 -100 900 -40 t 540 -20" fill="none" stroke="#fff" stroke-width="2" opacity=".22"/></svg>
+        <div class="slide-content">
+          <div class="slide-text">
+            <span class="sl-tag">三艺传承 · 匠心好物</span>
+            <h2>彝绣 · 剪纸 · 皮影<br><span class="accent">三门手艺，一站学会</span></h2>
+            <p>每门技艺都经传承人校验的动作拆解，从基础针法到登台表演，跟着四阶指引循序渐进。</p>
+            <div class="slide-btns">
+              <button class="btn btn-primary" onclick="go('crafts')">进入技艺库 →</button>
+              <button class="btn btn-ghost" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4);" onclick="go('market')">查看好物</button>
+            </div>
+          </div>
+          <div class="slide-art" style="background:rgba(255,255,255,.12)"><span class="glyph">艺</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-dots" id="slideDots">
+      <i class="on" onclick="dotSlide(0)"></i><i onclick="dotSlide(1)"></i><i onclick="dotSlide(2)"></i>
+    </div>
+  </section>
+
+  <div class="catbar">
+    <div class="catbar-in">
+      <a class="active" onclick="setCat('all',this)">全部</a>
+      <a onclick="setCat('yi',this)">彝绣</a>
+      <a onclick="setCat('jian',this)">剪纸</a>
+      <a onclick="setCat('pi',this)">皮影</a>
+      <a onclick="setCat('material',this)">材料包</a>
+      <a onclick="setCat('art',this)">大师成品</a>
+      <a onclick="setCat('course',this)">课程包</a>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title">精选好物 <span class="more" onclick="go('market')">全部商品 →</span></div>
+      <div class="goods-grid" id="homeGoods">${homeGoodsHtml()}</div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-title">传承人 <span class="more" onclick="go('crafts')">查看技艺 →</span></div>
+      <div class="master-grid">
+        ${MASTERS.map(m=>`
+          <div class="master">
+            <div class="master-ava" style="background:${CRAFTS[m.craft].bg}"><span class="ch">${m.ch}</span></div>
+            <div class="master-info"><h4>${m.name}</h4><div class="title">${m.title}</div><p>${m.desc}</p></div>
+          </div>`).join("")}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title">平台能力</div>
+      <div class="feat-grid">
+        <div class="feat"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg></div><h4>四阶动作拆解</h4><p>把手艺拆为起势、发力、收束、校验四个可测量阶段，让隐性手感变成数据。</p></div>
+        <div class="feat"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke-linecap="round"/><circle cx="12" cy="12" r="4"/></svg></div><h4>实时动作纠偏</h4><p>基于 MediaPipe 与 DTW 算法，机器看懂手作动作，24 小时无死角纠错。</p></div>
+        <div class="feat"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v10H4z" stroke-linejoin="round"/><path d="M4 7l3-3h10l3 3M9 12h6" stroke-linecap="round"/></svg></div><h4>学完即买闭环</h4><p>动作校验成功那一刻，无缝衔接材料包与大师真品购买，把成就感变订单。</p></div>
+        <div class="feat"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16" stroke-linecap="round"/></svg></div><h4>课程包授权</h4><p>SaaS 化标准化课程包，年费授权给学校与研学机构，附教师端系统。</p></div>
+      </div>
+      <div class="data-bar" style="margin-top:30px;">
+        <div><b>3</b><span>在售非遗技艺</span></div>
+        <div><b>6</b><span>在线跟练课程</span></div>
+        <div><b>9</b><span>在售课程与商品</span></div>
+        <div><b>2.5</b><span>机构盈亏平衡点</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-title">教学服务支持</div>
+      <div class="support-grid">
+        <div class="support"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4z" stroke-linejoin="round"/><path d="M7 10v5c0 1.1 2.2 2 5 2s5-.9 5-2v-5" stroke-linejoin="round"/></svg></div><h4>课程实施</h4><p>顾问一对一，手把手带学校与机构跑通第一堂非遗课。</p></div>
+        <div class="support"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4-8 4-8-4z" stroke-linejoin="round"/><path d="M4 11v6l8 3 8-3v-6" stroke-linejoin="round"/></svg></div><h4>客户成功</h4><p>经营定期诊断，为机构与学员的教学落地保驾护航。</p></div>
+        <div class="support"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.6 3.1-6 6-6s6 2.4 6 6" stroke-linecap="round"/><circle cx="17" cy="9" r="2.5"/></svg></div><h4>传承人社群</h4><p>汇聚非遗传承人与手艺人，一起聊内容、聊供应链。</p></div>
+        <div class="support"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V8l8-4 8 4v11" stroke-linejoin="round"/><path d="M9 19v-6h6v6" stroke-linejoin="round"/></svg></div><h4>教学资源库</h4><p>教案、示范视频、动作拆解模板，拿来即用。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="download-band">
+        <div>
+          <h3>下载寻艺集，随时随地学手艺</h3>
+          <p>支持 AI 跟练、课程学习、非遗市集下单，让传承触手可及。</p>
+        </div>
+        <div class="dl-btns">
+          <div class="dl-btn" onclick="toast('App 下载页为演示内容')"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17 2H7a3 3 0 00-3 3v14a3 3 0 003 3h10a3 3 0 003-3V5a3 3 0 00-3-3z"/></svg><span><b>iOS</b><br>下载</span></div>
+          <div class="dl-btn" onclick="toast('App 下载页为演示内容')"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17 2H7a3 3 0 00-3 3v14a3 3 0 003 3h10a3 3 0 003-3V5a3 3 0 00-3-3z"/></svg><span><b>Android</b><br>下载</span></div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function homeGoodsHtml(){
+  const pick=["g1","g2","g3","g6","g7"];
+  return pick.map(id=>GOODS.find(g=>g.id===id)).map(g=>goodCardHtml(g)).join("");
+}
+function goodCardHtml(g){
+  const catName=({material:"材料包",art:"大师成品",course:"课程包"})[g.cat];
+  return `
+  <div class="good">
+    <div class="good-img" style="background:${g.craft==='all'?'linear-gradient(135deg,#3A2E2A,#C8A063)':CRAFTS[g.craft].bg}">
+      ${g.hot?'<span class="hot">热销</span>':''}
+      <span class="tag">${catName}</span>
+      <span class="glyph">${g.glyph}</span>
+    </div>
+    <div class="good-body">
+      <h4>${g.name}</h4>
+      <div class="desc">${g.desc}</div>
+      <div class="good-foot">
+        <div class="price">${fmtPrice(g.price)}${g.old?`<span class="old">${fmtPrice(g.old)}</span>`:""}</div>
+        <button class="add-btn" onclick="event.stopPropagation();addCart('${g.id}')" title="加入购物车">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* 轮播 */
+let slideTimer=null;
+function startSlide(){
+  stopSlide();
+  const slides=document.querySelectorAll(".slide");
+  if(slides.length<2) return;
+  slideTimer=setInterval(()=>{
+    state.slideIdx=(state.slideIdx+1)%slides.length;
+    applySlide();
+  },4500);
+}
+function stopSlide(){if(slideTimer){clearInterval(slideTimer);slideTimer=null;}}
+function applySlide(){
+  const slides=document.querySelectorAll(".slide");
+  const dots=document.querySelectorAll("#slideDots i");
+  slides.forEach((s,i)=>s.classList.toggle("on",i===state.slideIdx));
+  dots.forEach((d,i)=>d.classList.toggle("on",i===state.slideIdx));
+}
+function dotSlide(i){state.slideIdx=i;applySlide();startSlide();}
+
+/* 分类条 */
+function setCat(k,el){
+  const a=el||event.target;
+  document.querySelectorAll(".catbar-in a").forEach(x=>x.classList.remove("active"));
+  a.classList.add("active");
+  if(k==="all"||k==="material"||k==="art"||k==="course"){
+    state.shopCat=k;go("market");
+  }else{
+    state.craftsTab=k;go("crafts");
+  }
+}
+
+/* ============ 跟练学院 ============ */
+function pageTrain(){
+  const cur=state.activeCourse?COURSES.find(c=>c.id===state.activeCourse):null;
+  return `
+  <section class="page">
+    <div class="wrap">
+      <div class="crumb">首页 / 跟练学院</div>
+      <div class="page-title">跟练学院</div>
+      <div class="page-sub">AI 四阶动作纠偏，把「看视频学不会」变成「上手就能练」。选择课程，跟随四阶指引完成跟练。</div>
+      <div class="train-layout">
+        <aside class="train-side">
+          <h4>课程列表</h4>
+          ${CRAFTS_ORDER.map(k=>`
+            <div class="grp">${CRAFTS[k].name}</div>
+            ${COURSES.filter(c=>c.craft===k).map(c=>`
+              <div class="train-item ${state.activeCourse===c.id?'active':''}" onclick="pickCourse('${c.id}')">
+                <div class="ti-ico" style="background:${CRAFTS[k].bg}">${CRAFTS[k].name[0]}</div>
+                <div><div class="ti-name">${c.name}</div><div class="ti-meta">${c.diff} · ${c.mins}</div></div>
+                ${c.score!=null?`<span class="score">${c.score}</span>`:""}
+              </div>`).join("")}
+          `).join("")}
+        </aside>
+        <div class="train-main">${cur?trainPanel(cur):trainEmpty()}</div>
+      </div>
+    </div>
+  </section>`;
+}
+function trainEmpty(){
+  return `<div class="empty" style="padding:120px 20px;">
+    <div class="ico">🧵</div>
+    <h3 style="font-size:18px;color:var(--ink);margin-bottom:8px;">请从左侧选择一门课程</h3>
+    <p>支持彝绣平针绣、剪纸刻刀法、皮影签子操控三门技艺的四阶跟练。</p>
+  </div>`;
+}
+function trainPanel(c){
+  if(state.trainResult) return resultPanel(c);
+  const stages=["起势","发力","收束","校验"];
+  const s=state.trainStage;
+  return `
+    <div class="train-top">
+      <div><h3>${c.name}</h3><div class="sub">${CRAFTS[c.craft].name} · ${c.diff} · 预计 ${c.mins}</div></div>
+      <span class="badge ${c.score!=null?'ok':'run'}">${c.score!=null?'已学完 '+c.score+' 分':'待跟练'}</span>
+    </div>
+    <div class="train-stage">
+      ${stages.map((st,i)=>`
+        <div class="stage-node ${i<s?'done':''} ${i===s?'now':''}">
+          <div class="stage-circle">${i<s?'✓':(i+1)}</div>
+          <div class="label">${st}</div>
+        </div>`).join("")}
+    </div>
+    <div class="train-stage-bar">
+      <div class="stage-title">当前阶段：${stages[s]}</div>
+      <div class="hint">${stagesHint(s)}</div>
+    </div>
+    <div class="train-action">
+      ${s>0?`<button class="btn btn-ghost btn-sm" onclick="prevStage()">上一步</button>`:""}
+      <button class="btn btn-primary btn-sm" onclick="doStage()">${s===3?'完成校验并出分':'开始「'+stages[s]+'」'}</button>
+    </div>`;
+}
+function stagesHint(s){
+  return ["调整姿态与呼吸，做好动作准备","在关键发力点上保持节奏与力度","动作收尾要干净、到位","AI 比对标准动作，给出纠偏与评分"][s];
+}
+function resultPanel(c){
+  const r=state.trainResult;
+  return `
+    <div class="train-top"><div><h3>${c.name}</h3><div class="sub">跟练完成 · 动作得分</div></div></div>
+    <div class="result-box">
+      <div class="score-big">${r.score}<small> 分</small></div>
+      <div class="r-label">${r.grade}　·　四阶动作综合评分</div>
+      <div class="result-grid">
+        <div class="rcell"><b>${r.parts[0]}</b><span>起势</span></div>
+        <div class="rcell"><b>${r.parts[1]}</b><span>发力</span></div>
+        <div class="rcell"><b>${r.parts[2]}</b><span>收束</span></div>
+        <div class="rcell"><b>${r.parts[3]}</b><span>校验</span></div>
+      </div>
+      <div style="font-size:13.5px;color:var(--ink-2);margin-bottom:6px;">${r.advice}</div>
+    </div>
+    <div class="result-buy">
+      <h5>练得不错，顺手带走 ↑ 同款材料包与大师真品</h5>
+      ${GOODS.filter(g=>g.craft===c.craft).map(g=>`
+        <div class="rbuy-item">
+          <span>${g.name}　<span style="color:var(--red);font-weight:700">${fmtPrice(g.price)}</span></span>
+          <button class="btn btn-primary btn-sm" onclick="addCart('${g.id}');go('cart')">加入购物车</button>
+        </div>`).join("")}
+      ${GOODS.filter(g=>g.craft===c.craft).length===0?`<div class="rbuy-item"><span>该课程材料包即将上架，可先到非遗市集查看</span></div>`:""}
+    </div>
+    <div class="train-action" style="margin-top:24px;">
+      <button class="btn btn-ghost btn-sm" onclick="resetTrain()">再练一次</button>
+      <button class="btn btn-primary btn-sm" onclick="go('market')">去非遗市集</button>
+    </div>`;
+}
+
+/* ============ 非遗市集 ============ */
+function pageMarket(){
+  let list=GOODS.filter(g=>state.shopCat==="all"||g.cat===state.shopCat);
+  if(state.shopSort==="price") list=[...list].sort((a,b)=>a.price-b.price);
+  if(state.shopSort==="hot") list=[...list].sort((a,b)=>(b.hot?1:0)-(a.hot?1:0));
+  return `
+  <section class="page">
+    <div class="wrap">
+      <div class="crumb">首页 / 非遗市集</div>
+      <div class="page-title">非遗市集</div>
+      <div class="page-sub">材料包、大师真品、课程包。工坊代发、不压库存，练完即可下单。</div>
+      <div class="shop-layout">
+        <aside class="shop-side">
+          <h4>商品分类</h4>
+          ${CATS.map(c=>{
+    const n=c.key==="all"?GOODS.length:GOODS.filter(g=>g.cat===c.key).length;
+    return `<div class="shop-cat ${state.shopCat===c.key?'active':''}" onclick="setShopCat('${c.key}')"><span>${c.name}</span><span class="cnt">${n}</span></div>`;
+  }).join("")}
+        </aside>
+        <div>
+          <div class="shop-toolbar">
+            <div class="count">共 ${list.length} 件商品</div>
+            <div class="sort">
+              <span class="${state.shopSort==='default'?'on':''}" onclick="setSort('default')">综合</span>
+              <span class="${state.shopSort==='hot'?'on':''}" onclick="setSort('hot')">热销</span>
+              <span class="${state.shopSort==='price'?'on':''}" onclick="setSort('price')">价格</span>
+            </div>
+          </div>
+          <div class="goods-grid">${list.map(g=>goodCardHtml(g)).join("")}</div>
+          ${list.length===0?`<div class="empty"><div class="ico">📦</div>该分类暂无商品</div>`:""}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ============ 购物车 ============ */
+function pageCart(){
+  const items=state.cart.map(i=>({...i,good:GOODS.find(g=>g.id===i.id)})).filter(i=>i.good);
+  if(items.length===0){
+    return `<section class="page"><div class="wrap">
+      <div class="crumb">首页 / 购物车</div>
+      <div class="page-title">购物车</div>
+      <div class="empty"><div class="ico">🛒</div><h3 style="font-size:17px;color:var(--ink);margin-bottom:6px;">购物车还是空的</h3>
+      <p>去非遗市集挑选材料包与大师真品吧。</p>
+      <button class="btn btn-primary btn-sm" style="margin-top:18px;" onclick="go('market')">去逛市集</button></div>
+    </div></section>`;
+  }
+  return `
+  <section class="page">
+    <div class="wrap">
+      <div class="crumb">首页 / 购物车</div>
+      <div class="page-title">购物车</div>
+      <div class="page-sub">共 ${cartCount()} 件商品，支持按单代发、不压库存。</div>
+      <div class="cart-layout">
+        <div class="cart-list">
+          <div class="cart-head"><span>商品</span><span></span><span>单价</span><span>数量</span><span>操作</span></div>
+          ${items.map(i=>`
+            <div class="cart-item">
+              <div class="ci-name">${i.good.name}<small>${({material:"材料包",art:"大师成品",course:"课程包"})[i.good.cat]}</small></div>
+              <div></div>
+              <div class="price">${fmtPrice(i.good.price)}</div>
+              <div class="qty">
+                <button onclick="changeQty('${i.good.id}',-1)">−</button>
+                <span>${i.qty}</span>
+                <button onclick="changeQty('${i.good.id}',1)">+</button>
+              </div>
+              <div class="del" onclick="delCart('${i.good.id}')">删除</div>
+            </div>`).join("")}
+        </div>
+        <div class="cart-sum">
+          <h4>订单结算</h4>
+          <div class="sum-row"><span>商品件数</span><span>${cartCount()} 件</span></div>
+          <div class="sum-row"><span>商品总额</span><span>${fmtPrice(cartTotal())}</span></div>
+          <div class="sum-row"><span>运费</span><span>按单代发，实付为准</span></div>
+          <div class="sum-row total"><span>应付</span><b>${fmtPrice(cartTotal())}</b></div>
+          <button class="btn btn-primary" style="width:100%;margin-top:16px;" onclick="checkout()">提交订单</button>
+          <button class="btn btn-ghost" style="width:100%;margin-top:10px;" onclick="go('market')">继续购物</button>
+          <p style="font-size:12px;color:var(--ink-3);margin-top:12px;text-align:center;">下单即视为确认演示订单，不会产生真实支付。</p>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ============ 技艺库 ============ */
+function pageCrafts(){
+  const k=state.craftsTab;
+  const c=CRAFTS[k];
+  const courses=COURSES.filter(x=>x.craft===k);
+  const goods=GOODS.filter(g=>g.craft===k||g.craft==="all").slice(0,4);
+  return `
+  <section class="page">
+    <div class="wrap">
+      <div class="crumb">首页 / 技艺库</div>
+      <div class="page-title">技艺库</div>
+      <div class="page-sub">三大非遗技艺的完整数字化课程与文创商品，每一门都经过传承人校验的动作拆解。</div>
+      <div class="craft-tabs">
+        ${CRAFTS_ORDER.map(kk=>`<div class="craft-tab ${state.craftsTab===kk?'active':''}" onclick="setCraftTab('${kk}')">${CRAFTS[kk].name}</div>`).join("")}
+      </div>
+      <div class="craft-detail">
+        <div class="craft-hero" style="background:${c.bg}">
+          <span class="big">${c.name}</span>
+          <span class="sub">${c.en}</span>
+        </div>
+        <div class="craft-info">
+          <h3>${c.name}技艺</h3>
+          <div class="en">${c.en}</div>
+          <p>${c.desc}</p>
+          <div class="facts">${c.facts.map(f=>`<div class="fact"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("")}</div>
+          <div class="craft-actions">
+            <button class="btn btn-primary btn-sm" onclick="pickCourse('${courses[0].id}');go('train')">开始跟练</button>
+            <button class="btn btn-ghost btn-sm" onclick="go('market')">查看相关商品</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:40px;">「${c.name}」课程</div>
+      <div class="goods-grid">${courses.map(x=>`
+        <div class="good" onclick="pickCourse('${x.id}');go('train')">
+          <div class="good-img" style="background:${c.bg}"><span class="tag">${x.diff}</span><span class="glyph">${c.name[0]}</span></div>
+          <div class="good-body">
+            <h4>${x.name}</h4>
+            <div class="desc">预计 ${x.mins}　·　四阶跟练</div>
+            <div class="good-foot"><div class="price">免费学</div><span class="badge ok">立即跟练</span></div>
+          </div>
+        </div>`).join("")}</div>
+
+      <div class="section-title" style="margin-top:40px;">「${c.name}」相关商品</div>
+      <div class="goods-grid">${goods.map(g=>goodCardHtml(g)).join("")}</div>
+    </div>
+  </section>`;
+}
+
+/* ============ 教师工作台 ============ */
+function pageTeacher(){
+  return `
+  <section class="page">
+    <div class="wrap">
+      <div class="crumb">首页 / 教师工作台</div>
+      <div class="page-title">教师工作台</div>
+      <div class="page-sub">B 端 SaaS 管理端：课程包授权、班级管理、学员动作考核，一站式完成非遗教学与考核。</div>
+      <div class="teacher-layout">
+        <aside class="teacher-side">
+          <div class="tlogo">寻艺集 · 教学管理</div>
+          <div class="tmenu">
+            ${[["class","班级管理"],["auth","课程授权"],["student","学员考核"],["data","教学数据"]].map(([k,n])=>`
+              <div class="tmenu-item ${state.teacherTab===k?'active':''}" onclick="setTeacherTab('${k}')">${n}</div>`).join("")}
+          </div>
+        </aside>
+        <div class="tpanel">${teacherPanel(state.teacherTab)}</div>
+      </div>
+    </div>
+  </section>`;
+}
+function teacherPanel(tab){
+  if(tab==="class"){
+    return `
+      <div class="panel-head"><h3>班级管理</h3><span class="badge ok">已授权 3 家机构</span></div>
+      <div class="kpi-grid">
+        <div class="kpi"><b>3</b><span>授权机构</span><div class="delta">首年目标达成</div></div>
+        <div class="kpi"><b>5</b><span>在开班级</span><div class="delta">覆盖 3 门技艺</div></div>
+        <div class="kpi"><b>186</b><span>在学学员</span><div class="delta">较上周 +12</div></div>
+        <div class="kpi"><b>92%</b><span>课程完成率</span><div class="delta">考核通过率 88%</div></div>
+      </div>
+      <div class="table">
+        <div class="trow head"><span>班级</span><span>课程包</span><span>学员数</span><span>状态</span><span>操作</span></div>
+        ${[["商贸学院实训一班","彝绣课程包","42","run","进行中"],["商贸学院实训二班","剪纸课程包","38","run","进行中"],["明德研学·剪纸班","剪纸课程包","30","ok","已完成"],["实验小学·皮影班","皮影课程包","25","wait","待开课"],["远方研学·综合班","综合课程包","51","run","进行中"]].map(r=>`
+          <div class="trow">
+            <span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span>
+            <span><span class="badge ${r[3]}">${r[4]}</span></span>
+            <span><button class="btn btn-ghost btn-sm" onclick="toast('已打开「${r[0]}」详情（演示）')">详情</button></span>
+          </div>`).join("")}
+      </div>`;
+  }
+  if(tab==="auth"){
+    return `
+      <div class="panel-head"><h3>课程包授权</h3><button class="btn btn-primary btn-sm" onclick="toast('已生成新的课程包授权码（演示）')">新增授权</button></div>
+      <div class="table">
+        <div class="trow head"><span>机构</span><span>课程包版本</span><span>年费</span><span>到期</span><span>状态</span></div>
+        ${[["商贸学院","标准版","3.2万","2027-09-30","ok"],["明德研学机构","标准版","3.2万","2027-09-30","ok"],["远方研学机构","旗舰版","4.8万","2027-09-30","run"],["实验小学","劳技版","3.0万","2027-08-15","wait"]].map(r=>`
+          <div class="trow"><span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span><span>${r[3]}</span><span><span class="badge ${r[4]}">${({ok:'已生效',run:'待生效',wait:'待签约'})[r[4]]}</span></span></div>`).join("")}
+      </div>
+      <div class="chart-box" style="margin-top:20px;">
+        <h4>授权收入（万元）</h4>
+        <svg viewBox="0 0 520 170" style="width:100%;height:auto;">
+          <line x1="40" y1="140" x2="510" y2="140" stroke="#E8E0D6"/>
+          ${[9.6,35,95].map((v,i)=>{const h=v/100*110;const x=100+i*160;return `
+            <rect x="${x}" y="${140-h}" width="56" height="${h}" rx="6" fill="#C8443A" opacity="${0.75+i*0.08}"/>
+            <text x="${x+28}" y="${140-h-8}" font-size="13" fill="#C8443A" text-anchor="middle" font-weight="700">${v}</text>
+            <text x="${x+28}" y="156" font-size="12" fill="#9A9188" text-anchor="middle">${["首年","第二年","第三年"][i]}</text>`;}).join("")}
+        </svg>
+      </div>`;
+  }
+  if(tab==="student"){
+    const data=[[88,"张同学","彝绣"],[92,"李同学","剪纸"],[79,"王同学","皮影"],[95,"陈同学","彝绣"],[84,"赵同学","剪纸"],[86,"周同学","皮影"],[91,"吴同学","彝绣"]];
+    return `
+      <div class="panel-head"><h3>学员动作考核</h3><span class="badge ok">考核通过率 88%</span></div>
+      <div class="kpi-grid">
+        <div class="kpi"><b>186</b><span>参与考核学员</span></div>
+        <div class="kpi"><b>88%</b><span>考核通过率</span></div>
+        <div class="kpi"><b>86.4</b><span>平均动作分</span></div>
+        <div class="kpi"><b>92</b><span>最高动作分</span></div>
+      </div>
+      <div class="table">
+        <div class="trow head"><span>学员</span><span>技艺</span><span>起势</span><span>发力/收束</span><span>校验分</span></div>
+        ${data.map(r=>`<div class="trow"><span>${r[1]}</span><span>${r[2]}</span><span>${r[0]-2}</span><span>${r[0]-1}</span><span><b style="color:var(--red)">${r[0]}</b></span></div>`).join("")}
+      </div>`;
+  }
+  return `
+    <div class="panel-head"><h3>教学数据</h3><span class="badge ok">数据截至本周</span></div>
+    <div class="kpi-grid">
+      <div class="kpi"><b>186</b><span>在学学员</span></div>
+      <div class="kpi"><b>92%</b><span>课程完成率</span></div>
+      <div class="kpi"><b>5</b><span>在开班级</span></div>
+      <div class="kpi"><b>3</b><span>授权机构</span></div>
+    </div>
+    <div class="chart-box">
+      <h4>各技艺学员分布</h4>
+      <svg viewBox="0 0 520 200" style="width:100%;height:auto;">
+        ${[["彝绣",68,"#C8443A"],["剪纸",72,"#E07A5F"],["皮影",46,"#C8A063"]].map((d,i)=>{
+          const x=80+i*140;const h=d[1]/80*130;return `
+            <rect x="${x}" y="${170-h}" width="70" height="${h}" rx="8" fill="${d[2]}"/>
+            <text x="${x+35}" y="${170-h-10}" font-size="15" fill="${d[2]}" text-anchor="middle" font-weight="700">${d[1]}</text>
+            <text x="${x+35}" y="186" font-size="13" fill="#6B6259" text-anchor="middle">${d[0]}</text>`;}).join("")}
+        <line x1="40" y1="170" x2="500" y2="170" stroke="#E8E0D6"/>
+      </svg>
+    </div>`;
+}
+
+/* ============ 我的 ============ */
+function pageMe(){
+  const t=state.meTab;
+  const avg=state.learnRecords.length?Math.round(state.learnRecords.reduce((s,r)=>s+r.score,0)/state.learnRecords.length):0;
+  return `
+  <section class="page">
+    <div class="wrap">
+      <div class="crumb">首页 / 我的</div>
+      <div class="page-title">个人中心</div>
+      <div class="page-sub">查看你的跟练记录、学习进度与订单。</div>
+      <div class="me-layout">
+        <aside class="me-side">
+          <div class="me-avatar">学</div>
+          <div class="name">学员账号</div>
+          <div class="lv">非遗学习者 · Lv.3</div>
+          <div class="stat-mini">
+            <div><b>${state.learnRecords.length}</b><span>已学课程</span></div>
+            <div><b>${avg}</b><span>平均分</span></div>
+            <div><b>${cartCount()}</b><span>购物车</span></div>
+          </div>
+        </aside>
+        <div>
+          <div class="me-tabs">
+            ${[["learn","学习记录"],["order","我的订单"]].map(([k,n])=>`<div class="me-tab ${state.meTab===k?'active':''}" onclick="setMeTab('${k}')">${n}</div>`).join("")}
+          </div>
+          <div class="tpanel" style="min-height:auto;">${mePanel(t)}</div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+function mePanel(t){
+  if(t==="learn"){
+    if(state.learnRecords.length===0){
+      return `<div class="empty"><div class="ico">📖</div><p>还没有跟练记录，去跟练学院开启第一堂课吧。</p><button class="btn btn-primary btn-sm" style="margin-top:16px;" onclick="go('train')">去跟练</button></div>`;
+    }
+    return `<div class="table">
+      <div class="trow head"><span>课程</span><span>技艺</span><span>完成时间</span><span>动作得分</span><span>操作</span></div>
+      ${state.learnRecords.map(r=>`<div class="trow"><span>${r.course}</span><span>${CRAFTS[r.craft].name}</span><span>${r.date}</span><span><b style="color:var(--red)">${r.score}</b></span><span><button class="btn btn-ghost btn-sm" onclick="pickCourse('${r.courseId}');go('train')">再练</button></span></div>`).join("")}
+    </div>`;
+  }
+  const items=state.cart.map(i=>({...i,good:GOODS.find(g=>g.id===i.id)})).filter(i=>i.good);
+  if(items.length===0){
+    return `<div class="empty"><div class="ico">📦</div><p>暂无订单，去非遗市集逛逛吧。</p><button class="btn btn-primary btn-sm" style="margin-top:16px;" onclick="go('market')">去逛市集</button></div>`;
+  }
+  return `<div class="table">
+    <div class="trow head"><span>订单号</span><span>商品</span><span>下单时间</span><span>金额</span><span>状态</span></div>
+    <div class="trow"><span>XYJ20261128-001</span><span>${items.map(i=>i.good.name+" ×"+i.qty).join("，")}</span><span>2026-11-28</span><span>${fmtPrice(cartTotal())}</span><span><span class="badge wait">待发货</span></span></div>
+  </div>`;
+}
+
+/* ============ 事件 ============ */
+function pickCourse(id){
+  state.activeCourse=id;
+  state.trainStage=0;
+  state.trainResult=null;
+  render();
+}
+function doStage(){
+  if(state.trainStage>=4) return;
+  state.trainStage++;
+  if(state.trainStage>=4){
+    const c=COURSES.find(x=>x.id===state.activeCourse);
+    const base=76+Math.floor(Math.random()*16);
+    const parts=[base+Math.floor(Math.random()*4),base+Math.floor(Math.random()*3),base+Math.floor(Math.random()*3),base+Math.floor(Math.random()*5)];
+    const score=Math.round(parts.reduce((a,b)=>a+b,0)/4);
+    const grade=score>=90?"优秀":score>=80?"良好":score>=70?"合格":"继续加油";
+    const advice=score>=85?"整体动作规范，节奏与力度把握到位，可挑战更高难度纹样。":score>=70?"主体动作已掌握，建议在发力与收束阶段多做对照练习。":"动作仍有偏差，建议回到「起势」阶段重练，对照标准动作调整。";
+    state.trainResult={score,grade,parts,advice};
+    c.score=score;
+    state.learnRecords.unshift({courseId:c.id,course:c.name,craft:c.craft,score,date:"2026-11-28"});
+    toast("跟练完成，得分 "+score+" 分");
+  }
+  render();
+}
+function prevStage(){ if(state.trainStage>0 && state.trainResult===null){state.trainStage--;render();} }
+function resetTrain(){ state.trainStage=0;state.trainResult=null;render(); }
+function setShopCat(k){state.shopCat=k;render();}
+function setSort(k){state.shopSort=k;render();}
+function setCraftTab(k){state.craftsTab=k;render();}
+function setTeacherTab(k){state.teacherTab=k;render();}
+function setMeTab(k){state.meTab=k;render();}
+function changeQty(id,d){
+  const it=state.cart.find(i=>i.id===id);
+  if(!it)return;
+  it.qty+=d;
+  if(it.qty<=0)state.cart=state.cart.filter(i=>i.id!==id);
+  updateBadge();render();
+}
+function delCart(id){state.cart=state.cart.filter(i=>i.id!==id);updateBadge();render();toast("已移出购物车");}
+function checkout(){
+  if(state.cart.length===0){toast("购物车是空的");return;}
+  toast("订单已提交（演示），可在「我的」查看");
+  state.meTab="order";
+  setTimeout(()=>{state.cart=[];updateBadge();render();go("me");},900);
+}
+
+/* 搜索 */
+document.getElementById("searchInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter" && this.value.trim()){
+    const q=this.value.trim();
+    state.shopCat="all";
+    go("market");
+    setTimeout(()=>{
+      const grid=document.getElementById("homeGoods");
+      toast("搜索「"+q+"」，已跳转非遗市集（演示）");
+    },100);
+  }
+});
+
+/* 导航与菜单 */
+document.getElementById("burger").addEventListener("click",()=>{
+  document.getElementById("burger").classList.toggle("open");
+  document.getElementById("navLinks").classList.toggle("open");
+});
+document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",closeMenu));
+
+/* 初始化 */
+state.route=location.hash.replace("#","")||"home";
+render();
+updateBadge();
+</script>
+</body>
+</html>

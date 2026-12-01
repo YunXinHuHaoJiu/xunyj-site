@@ -369,6 +369,16 @@ const WORKS=[
   {id:"w8",craft:"all",name:"非遗研学课程包（校园版）",desc:"课程教案 + 教师端系统授权",price:"3.2万",glyph:"课"}
 ];
 
+const WORKS_GALLERY=[
+  {id:"gv1",craft:"yi",name:"彝绣高定团扇",desc:"传承人手工平针绣，纹样古朴，附鉴定说明",glyph:"绣"},
+  {id:"gv2",craft:"yi",name:"彝绣平针绣·纹样",desc:"传统彝族纹样，针脚细密，色彩浓烈",glyph:"彝"},
+  {id:"gv3",craft:"jian",name:"剪纸大师作品·装裱",desc:"传承人手工刻制，可装裱收藏",glyph:"纸"},
+  {id:"gv4",craft:"jian",name:"剪纸窗花·节庆",desc:"传统窗花造型，折剪结合，寓意吉祥",glyph:"剪"},
+  {id:"gv5",craft:"pi",name:"皮影戏道具·登台套装",desc:"可登台表演的皮影角色，签子操控灵活",glyph:"戏"},
+  {id:"gv6",craft:"pi",name:"皮影人物·精雕",desc:"牛皮精雕细刻，光影层次分明",glyph:"影"},
+  {id:"gv7",craft:"yi",name:"彝绣纹样·传统复刻",desc:"复刻传统彝族纹样，色彩层次丰富",glyph:"纹"},
+  {id:"gv8",craft:"jian",name:"剪纸连续纹样·复刻",desc:"连续纹样刻制，刀法流畅，构图饱满",glyph:"连"}
+];
 const MASTERS=[
   {craft:"yi",ch:"阿",name:"阿依古玛",title:"彝绣代表性传承人",desc:"从事彝绣 40 年，擅长平针绣纹样设计",photo:"master01"},
   {craft:"yi",ch:"吉",name:"吉克阿依",title:"彝绣青年传承人",desc:"致力于彝绣文创开发与年轻化表达",photo:"master02"},
@@ -571,8 +581,8 @@ function pageWorks(){
     <div class="wrap">
       <div class="crumb">首页 / 作品鉴赏</div>
       <div class="page-title">作品鉴赏</div>
-      <div class="page-sub">大师成品与材料包，图文并茂展示非遗之美。工坊代发、不压库存。</div>
-      <div class="goods-grid">${WORKS.map((w,idx)=>{
+      <div class="page-sub">传承人手工精品，针脚、刀法、光影，细品非遗之美。</div>
+      <div class="goods-grid">${WORKS_GALLERY.map((w,idx)=>{
     const c=w.craft==="all"?null:CRAFTS[w.craft];
     return `
     <div class="good">
